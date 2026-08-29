@@ -1,0 +1,35 @@
+[project]
+name = "close-agent-backend"
+version = "0.1.0"
+description = "Read-only Close CRM chat assistant: OpenAI Agents SDK + Gemini + Close remote MCP"
+requires-python = ">=3.11"
+
+# These pins are load-bearing, not incidental.
+#
+# openai-agents 0.14.6 is broken against openai >= 2.54: every turn died with a
+# pydantic ValidationError on InputTokensDetails.cache_write_tokens. 0.22.0 fixes
+# it. The bug is invisible at startup and only fires on the first question, so
+# bump these two together or not at all.
+dependencies = [
+    "openai-agents==0.22.0",
+    "openai==3.5.0",
+    "python-dotenv==1.2.2",
+    "fastapi==0.121.1",
+    "uvicorn==0.42.0",
+]
+
+[dependency-groups]
+# Installed by `uv sync` for development, excluded by `uv sync --no-dev`.
+# Nothing here is imported by the application: the tests run offline, with no
+# Gemini key, no Close key, no MCP server and no network.
+dev = [
+    "pytest==9.0.2",
+]
+
+[tool.uv]
+# Not a distributable library -- there is nothing to build or install, only an
+# environment to manage. This keeps `uv run` from looking for a build backend.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

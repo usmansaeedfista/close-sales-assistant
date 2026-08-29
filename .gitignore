@@ -1,0 +1,20 @@
+# secrets
+.env
+**/.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# node / next
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# seeded record ids (local bookkeeping)
+seeded_ids.json
+Close-Agent-V1-Audit.docx
+Close-Agent-V1-Fix-Report.docx
